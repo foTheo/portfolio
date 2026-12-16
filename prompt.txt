@@ -1,0 +1,143 @@
+projet realiser entierement avec des prompts:
+
+
+1er prompte le but mettre claude dans le contexte
+CONTEXTE : Je suis étudiant en Bachelor Informatique à Ynov Campus Bordeaux
+(cybersécurité, développement). Je réalise un portfolio web personnel, noté
+dans un cours de prompt engineering. Contraintes techniques : HTML5, CSS3 et
+JavaScript vanilla uniquement (pas de framework, pas de backend), 3 fichiers
+séparés (index.html, style.css, script.js), compatible navigateurs récents.
+Mes infos : [Prénom Nom], [ma présentation en 2 lignes], compétences
+[Arduino, HTML/CSS/JS, Go, cybersécurité], projets : robot BB8 (Arduino),
+doigt articulé (Arduino), Projet Red (Go), simulateur de combat Pokémon (JS),
+CTF cybersécurité.
+RÔLE : Tu es un développeur front-end senior et un mentor pédagogue.
+TÂCHE : Je vais te demander le portfolio fonctionnalité par fonctionnalité.
+À chaque étape, modifie uniquement ce qui est nécessaire et ne casse pas
+l'existant.
+FORMAT : Donne le code complet des fichiers modifiés, puis 3 à 5 lignes
+expliquant ce que tu as fait et comment je peux le tester.
+Réponds simplement « Compris » pour confirmer.
+
+
+Prompt 2 : structure HTML + CSS moderne
+CONTEXTE : Portfolio décrit plus haut, projet vide.
+RÔLE : Tu es un développeur front-end senior spécialisé en HTML sémantique
+et CSS moderne.
+TÂCHE : Crée la base du portfolio avec :
+- Une barre de navigation fixe avec liens d'ancre vers 4 sections.
+- Les sections « À propos », « Compétences », « Projets » et « Contact »,
+  avec mes vraies infos et des placeholders clairement signalés.
+- Un CSS cohérent utilisant des variables CSS (:root) pour les couleurs,
+  les espacements et les polices, Flexbox/Grid, un thème [sombre cyber /
+  couleur à choisir] et un design soigné (pas un template générique).
+- HTML sémantique (header, nav, main, section, footer), attributs alt,
+  hiérarchie de titres correcte.
+FORMAT : index.html et style.css complets, commentés en français, sans
+JavaScript pour l'instant.
+
+Prompt 3 : mode sombre/clair + animations d'entrée 
+CONTEXTE : Mon portfolio (index.html, style.css, script.js) est en place.
+Le CSS utilise déjà des variables dans :root. [Colle ton code actuel]
+RÔLE : Tu es un développeur front-end expert en UX et en accessibilité.
+TÂCHE :
+1. Ajoute un bouton bascule mode sombre/clair dans la navbar. Le thème passe
+   par un attribut data-theme sur <html> et des variables CSS. Mémorise le
+   choix dans localStorage et respecte prefers-color-scheme au premier
+   chargement.
+2. Ajoute des animations d'entrée (fade-in + léger slide) pour chaque
+   section et chaque carte, avec IntersectionObserver (pas de bibliothèque).
+   Respecte prefers-reduced-motion.
+FORMAT : Code complet de script.js et des parties CSS modifiées, avec
+commentaires. Le bouton doit avoir un aria-label.
+
+Prompt 4 : carrousel de projets en JavaScript 
+CONTEXTE : Dans la section « Projets » de mon portfolio, je veux présenter
+mes projets : robot BB8 (Arduino), doigt articulé (Arduino), Projet Red (Go),
+simulateur de combat Pokémon (JS), CTF. [Colle le code actuel]
+RÔLE : Tu es un développeur JavaScript senior.
+TÂCHE : Crée un carrousel de projets sans bibliothèque :
+- Les projets sont définis dans un tableau JS d'objets
+  (titre, description, catégorie, technologies, lien) et les cartes sont
+  générées avec createElement et textContent (pas de innerHTML).
+- Boutons précédent/suivant, indicateurs (points), navigation au clavier
+  (flèches), défilement automatique qui se met en pause au survol.
+- Responsive : 1 carte sur mobile, 3 sur desktop.
+FORMAT : JS complet (fonctions courtes et commentées), CSS associé, et une
+liste de 4 tests manuels à faire.
+
+Prompt 5 : filtrage des projets par catégorie 
+CONTEXTE : Mon carrousel de projets est fonctionnel, les projets sont dans
+un tableau JS avec un champ « catégorie » (Arduino, Go, Web, Cybersécurité).
+[Colle le code]
+RÔLE : Tu es un développeur JavaScript senior.
+TÂCHE : Ajoute des boutons de filtre par catégorie (+ « Tous ») au-dessus du
+carrousel. Le filtre doit recalculer la liste affichée, remettre le carrousel
+à la première carte et mettre à jour les indicateurs. Le bouton actif est
+visuellement distinct. Gère le cas d'une catégorie sans projet (message
+clair).
+FORMAT : Code modifié uniquement (fonctions concernées + CSS), avec
+explication de l'interaction filtre/carrousel.
+
+
+Prompt 6 : formulaire de contact + validation en temps réel 
+CONTEXTE : Section « Contact » de mon portfolio, site statique sans backend.
+Champs : nom, email, sujet, message. [Colle le code]
+RÔLE : Tu es un développeur front-end soucieux de sécurité et d'accessibilité.
+TÂCHE :
+1. Crée le formulaire avec labels associés.
+2. Validation en temps réel (événement input/blur) : nom ≥ 2 caractères,
+   email au format valide, message entre 20 et 500 caractères avec compteur.
+   Messages d'erreur sous chaque champ (aria-live), bordure verte/rouge,
+   bouton d'envoi désactivé tant que le formulaire est invalide.
+3. À l'envoi : preventDefault, vérification finale, puis envoi réel via
+   [Formspree / EmailJS : indique le plus simple pour un site statique,
+   sinon mailto:], message de confirmation ou d'erreur.
+Ne jamais utiliser innerHTML avec les données saisies.
+FORMAT : HTML, CSS et JS du formulaire, plus les étapes pour configurer le
+service d'envoi.
+
+
+Prompt 7 : compteur de visites + responsive
+CONTEXTE : Portfolio complet côté structure et interactivité. [Colle le code]
+RÔLE : Tu es un développeur front-end expert en responsive design.
+TÂCHE :
+1. Compteur de visites avec localStorage : incrémente à chaque chargement,
+   affiche « Visite n° X » dans le footer, avec try/catch si localStorage
+   est indisponible. Précise dans un commentaire que ce compteur est local à
+   un navigateur.
+2. Rends tout le site responsive en mobile-first, avec 3 breakpoints
+   (≤600px, ≤900px, >900px) : menu burger sur mobile, grilles adaptatives,
+   textes et boutons de taille lisible.
+FORMAT : Code modifié (JS + CSS + balise meta viewport), avec la liste des
+tailles d'écran à tester dans les outils développeur.
+
+
+Prompt 8 : CV gamifié + design personnalisé 
+CONTEXTE : Mon portfolio est fonctionnel. J'aime les jeux vidéo et l'informatique.
+Mon parcours : Bac STI2D, Bachelor Informatique Ynov Bordeaux,
+stage découverte à Ynov, stage maintenance informatique chez A2F Informatique,
+compétences [liste].
+RÔLE : Tu es un game designer et développeur front-end créatif.
+TÂCHE : Transforme ma section Compétences/Parcours en CV gamifié :
+- Fiche de personnage avec niveau, XP et barres de compétences animées
+  (HTML/CSS + JS) qui se remplissent quand on scrolle.
+- Parcours présenté comme une timeline de « quêtes » débloquées.
+- Badges (ex, Arduino, Go) avec une info-bulle au survol.
+- Un petit easter egg (ex. code Konami qui change le thème).
+- Identité visuelle unique : [terminal halo/ pixel art / autre], avec
+  police et palette cohérentes.
+FORMAT : HTML, CSS et JS complets pour cette section, intégrables à
+l'existant, avec les données dans un objet JS facile à modifier.
+
+Prompt 9 : optimisation, accessibilité et sécurité (revue de code)
+CONTEXTE : Voici mon portfolio final. [Colle index.html, style.css, script.js]
+RÔLE : Tu es un code reviewer exigeant qui vérifie qualité, accessibilité,
+sécurité et performances.
+TÂCHE : Analyse ÉTAPE PAR ÉTAPE : 1) bugs et erreurs JS, 2) sécurité
+(innerHTML, validation, liens externes sans rel="noopener"), 3) accessibilité
+(contrastes, clavier, ARIA, alt), 4) performance (images, CSS/JS inutiles,
+chargement), 5) code dupliqué ou mal nommé.
+FORMAT : Tableau par priorité (critique / important / mineur) avec la
+ligne concernée, le problème et la correction. N'applique rien : je
+corrigerai moi-même après avoir compris chaque point.
