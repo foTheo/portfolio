@@ -1,0 +1,863 @@
+/* ==========================================================
+   PORTFOLIO DE THÉO FOUCHARD – style.css
+   Thème Halo : sombre « Cortana / UNSC » (cyan), clair « UNSC » (olive),
+   secret « Spartan » (vert et or).
+   ========================================================== */
+
+/* ---------- 1. VARIABLES (couleurs, espacements, polices) ---------- */
+:root {
+  /* THÈME PAR DÉFAUT « CORTANA / UNSC » : HUD bleu cyan sur fond d'espace profond */
+  --bg: #070d1a;            /* fond principal : vide spatial */
+  --bg-alt: #0b1426;        /* fond des sections alternées */
+  --surface: #12213a;       /* cartes et formulaire */
+  --line: #25476e;          /* bordures */
+  --text: #e8f3ff;          /* texte principal */
+  --text-muted: #9fb7d6;    /* texte secondaire */
+  --accent: #4fd8ff;        /* cyan Cortana : liens, boutons */
+  --accent-strong: #2fb8ea; /* survol */
+  --accent-2: #b794ff;      /* violet Cortana : touches secondaires */
+  --on-accent: #06101e;     /* texte posé sur l'accent */
+  --warn: #ffb54a;          /* ambre : alertes */
+  --error: #ff7a7a;         /* champ invalide, message d’erreur */
+  --success: #4ade80;       /* champ valide, confirmation */
+
+  /* Couleurs qui changent selon le thème */
+  --header-bg: rgba(7, 13, 26, 0.92);       /* fond de la barre de nav */
+  --grid-line: rgba(79, 216, 255, 0.06);    /* quadrillage de l'accueil */
+  --glow: rgba(79, 216, 255, 0.6);          /* halo des barres et du titre */
+  --accent-soft: rgba(79, 216, 255, 0.12);  /* fond au survol des boutons */
+  --hero-glow: rgba(183, 148, 255, 0.16);   /* lueur violette Cortana en haut à droite de l'accueil */
+  color-scheme: dark;                       /* champs de formulaire et barres de défilement */
+
+  /* Espacements */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 5rem;
+
+  /* Polices (avec polices de secours) */
+  --font-title: "Chakra Petch", "Trebuchet MS", sans-serif;
+  --font-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Share Tech Mono", ui-monospace, "Courier New", monospace; /* look terminal */
+
+  /* Divers */
+  --radius: 4px;
+  --nav-height: 64px;
+  --container: 1080px;
+  --gutter: var(--space-2);  /* marge latérale : 1rem sur mobile, 1.5rem dès 601 px */
+}
+
+/* ----- THÈME CLAIR « UNSC » : kaki clair et vert olive d'armure Mjolnir (<html data-theme="light">) ----- */
+:root[data-theme="light"] {
+  --bg: #eceee3;
+  --bg-alt: #dfe3d2;
+  --surface: #f8f9f2;
+  --line: #b0b99a;
+  --text: #182010;
+  --text-muted: #4b5838;
+  --accent: #3d5a1c;        /* vert olive foncé : contraste suffisant sur fond clair */
+  --accent-strong: #2c4313;
+  --accent-2: #7a5c00;
+  --on-accent: #ffffff;
+  --warn: #8f5200;
+  --error: #b3261e;
+  --success: #2a6b2a;
+  --header-bg: rgba(236, 238, 227, 0.92);
+  --grid-line: rgba(61, 90, 28, 0.08);
+  --glow: rgba(61, 90, 28, 0.3);
+  --accent-soft: rgba(61, 90, 28, 0.1);
+  --hero-glow: rgba(122, 92, 0, 0.1);
+  color-scheme: light;
+}
+
+/* ----- THÈME SECRET « SPARTAN » (code Konami) : vert armure et or de la visière du Major ----- */
+:root[data-theme="spartan"] {
+  --bg: #0c110a;
+  --bg-alt: #121a0e;
+  --surface: #1a2514;
+  --line: #3a4d2a;
+  --text: #eef3e2;
+  --text-muted: #b4c19c;
+  --accent: #e9b824;
+  --accent-strong: #f5cf55;
+  --on-accent: #14180c;
+  --warn: #ff9a62;
+  --success: #7ddc6b;
+  --header-bg: rgba(12, 17, 10, 0.92);
+  --grid-line: rgba(233, 184, 36, 0.07);
+  --glow: rgba(233, 184, 36, 0.55);
+  --accent-soft: rgba(233, 184, 36, 0.14);
+  --accent-2: #7ddc6b;
+  --hero-glow: rgba(125, 220, 107, 0.12);
+  color-scheme: dark;
+}
+
+/* ---------- 2. BASE ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-height) + var(--space-2)); /* la nav fixe ne cache pas les titres */
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  line-height: 1.65;
+  color: var(--text);
+  background: var(--bg);
+}
+
+h1, h2, h3 {
+  font-family: var(--font-title);
+  line-height: 1.15;
+  margin: 0 0 var(--space-2);
+}
+
+p { margin: 0 0 var(--space-2); max-width: 65ch; }
+
+a { color: var(--accent); }
+a:hover { color: var(--accent-strong); }
+
+ul { margin: 0; padding: 0; list-style: none; }
+
+img { display: block; max-width: 100%; height: auto; }
+
+/* Focus clavier bien visible */
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.container {
+  width: min(100% - 2 * var(--gutter), var(--container));
+  margin-inline: auto;
+}
+
+/* ---------- 3. BARRE DE NAVIGATION FIXE ---------- */
+.site-header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 10;
+  height: var(--nav-height);
+  background: var(--header-bg);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav {
+  width: min(100% - 2 * var(--gutter), var(--container));
+  height: 100%;
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.nav__brand {
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--text);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* Mobile : liste cachée, ouverte par le burger sous forme de panneau pleine largeur */
+.nav__list {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  padding: var(--space-1) var(--gutter);
+  background: var(--header-bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav__list.is-open { display: block; }
+.nav__list li { border-bottom: 1px solid var(--line); }
+.nav__list li:last-child { border-bottom: 0; }
+
+.nav__list a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-weight: 600;
+  display: block;
+  padding-block: 0.85rem;     /* zone tactile d'au moins 44 px de haut */
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.nav__list a:hover {
+  color: var(--text);
+  border-bottom-color: var(--accent);
+}
+
+/* ---------- 4. SECTION D'ACCUEIL (hero) ---------- */
+.hero {
+  padding-top: calc(var(--nav-height) + var(--space-4));
+  padding-bottom: var(--space-4);
+  /* Quadrillage discret façon interface holographique */
+  background:
+    radial-gradient(circle at 85% 15%, var(--hero-glow), transparent 55%),
+    linear-gradient(var(--bg) 0, transparent 40%, var(--bg) 100%),
+    repeating-linear-gradient(90deg, var(--grid-line) 0 1px, transparent 1px 48px),
+    repeating-linear-gradient(0deg, var(--grid-line) 0 1px, transparent 1px 48px),
+    var(--bg);
+}
+
+.hero__title {
+  font-size: clamp(2.5rem, 11vw, 6.5rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-shadow: 0 0 24px var(--glow);   /* halo façon affichage tête haute */
+  margin-bottom: var(--space-3);
+}
+
+.hero__lead {
+  font-size: clamp(1.15rem, 2.5vw, 1.5rem);
+  color: var(--text-muted);
+  max-width: 40ch;
+}
+
+/* Barre de bouclier : 6 segments qui se rechargent une fois au chargement */
+.shield {
+  display: flex;
+  gap: 6px;
+  width: min(100%, 420px);
+  margin-block: var(--space-4);
+}
+
+.shield span {
+  flex: 1;
+  height: 10px;
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--glow);
+  transform-origin: left;
+  animation: recharge 0.5s ease-out backwards;
+}
+
+.shield span:nth-child(2) { animation-delay: 0.12s; }
+.shield span:nth-child(3) { animation-delay: 0.24s; }
+.shield span:nth-child(4) { animation-delay: 0.36s; }
+.shield span:nth-child(5) { animation-delay: 0.48s; }
+.shield span:nth-child(6) { animation-delay: 0.6s; }
+
+@keyframes recharge {
+  from { transform: scaleX(0); opacity: 0; }
+  to   { transform: scaleX(1); opacity: 1; }
+}
+
+.hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.hero__actions .btn { flex: 1 1 100%; text-align: center; } /* mobile : boutons pleine largeur */
+
+/* ---------- 5. BOUTONS ---------- */
+.btn {
+  display: inline-block;
+  padding: 0.8rem 1.5rem;
+  min-height: 44px;           /* taille tactile minimale */
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--accent);
+  background: transparent;
+  border: 2px solid var(--accent);
+  border-radius: var(--radius);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.btn:hover { background: var(--accent-soft); color: var(--accent); }
+
+.btn--primary { background: var(--accent); color: var(--on-accent); }
+.btn--primary:hover { background: var(--accent-strong); border-color: var(--accent-strong); color: var(--on-accent); }
+
+/* ---------- 6. SECTIONS COMMUNES ---------- */
+.section { padding-block: var(--space-4); }
+.section--alt { background: var(--bg-alt); border-block: 1px solid var(--line); }
+
+.section__title {
+  font-size: clamp(1.75rem, 4.5vw, 2.5rem);
+  text-transform: uppercase;            /* titres de sections façon écran de commandement */
+  letter-spacing: 0.06em;
+  padding-left: var(--space-2);
+  border-left: 6px solid var(--accent); /* repère visuel de début de section */
+}
+
+.section__intro { color: var(--text-muted); margin-bottom: var(--space-4); }
+
+/* ---------- 7. À PROPOS ---------- */
+/* Une seule colonne de texte (les paragraphes sont déjà limités à 65ch) : rien de plus à définir */
+
+/* ---------- 8. ÉTIQUETTES (utilisées par les cartes de projets) ; compétences : voir section 15 ---------- */
+.tags { display: flex; flex-wrap: wrap; gap: var(--space-1); margin-bottom: var(--space-2); }
+
+.tags li {
+  padding: 0.15rem 0.75rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+}
+
+/* ---------- 9. PROJETS : CARROUSEL ---------- */
+.carousel {
+  --gap: var(--space-3);
+  --per-view: 1;            /* lu aussi par script.js */
+}
+
+/* Cartes visibles : 1 (mobile), 2 (tablette), 3 (ordinateur) – mêmes seuils que script.js */
+@media (min-width: 601px) { .carousel { --per-view: 2; } }
+@media (min-width: 901px) { .carousel { --per-view: 3; } }
+
+.carousel:focus { outline: none; } /* le conteneur ne reçoit le focus que par script */
+
+/* Fenêtre visible : cache les cartes hors champ (le padding évite de rogner le focus) */
+.carousel__viewport {
+  overflow: hidden;
+  padding: 4px;
+  margin: -4px;
+}
+
+/* Rail : --index (défini par script.js) décale le rail d'une carte à la fois */
+.carousel__track {
+  display: flex;
+  gap: var(--gap);
+  transform: translateX(calc(var(--index, 0) * -1 * (100% + var(--gap)) / var(--per-view)));
+  transition: transform 0.5s ease;
+}
+
+/* Carte : largeur = (largeur du rail - espaces) / nombre de cartes visibles */
+.project {
+  flex: 0 0 calc((100% - (var(--per-view) - 1) * var(--gap)) / var(--per-view));
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--accent);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.project__media { margin: 0; }
+.project__media img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+
+.project__body {
+  flex: 1;                  /* toutes les cartes ont la même hauteur */
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-3);
+}
+
+.project__body h3 { font-size: 1.5rem; }
+.project__body > :last-child { margin-top: auto; margin-bottom: 0; } /* lien toujours en bas */
+
+.project__category {
+  align-self: flex-start;
+  margin-bottom: var(--space-1);
+  padding: 0.1rem 0.7rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.project__link { font-weight: 600; }
+
+/* Contrôles : précédent, points, suivant */
+.carousel__controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.carousel__controls[hidden] { display: none; } /* rien à faire défiler : on masque */
+
+.carousel__btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: var(--accent);
+  background: transparent;
+  border: 2px solid var(--accent);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.carousel__btn:hover { background: var(--accent-soft); }
+
+.carousel__btn svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.carousel__dots { display: flex; }
+
+/* Point : zone cliquable de 24 px, cercle de 10 px dessiné en ::before */
+.carousel__dot {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.carousel__dot::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+}
+
+.carousel__dot[aria-current="true"]::before { background: var(--accent); }
+
+/* Filtres par catégorie */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin-bottom: var(--space-3);
+}
+
+.filter-btn {
+  padding: 0.4rem 1rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.filter-btn:hover { color: var(--text); border-color: var(--accent); }
+
+/* Bouton actif : plein, couleur d'accent */
+.filter-btn[aria-pressed="true"] {
+  color: var(--on-accent);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+/* Message « aucun projet » : masqué tant qu'il est vide */
+.carousel__empty {
+  padding: var(--space-4) var(--space-3);
+  text-align: center;
+  color: var(--text-muted);
+  border: 2px dashed var(--line);
+  border-radius: var(--radius);
+}
+
+.carousel__empty:empty { display: none; }
+
+/* ---------- 10. CONTACT ---------- */
+.contact {
+  display: grid;
+  grid-template-columns: 1fr;   /* mobile et tablette : une colonne */
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.contact__links li { margin-bottom: var(--space-1); }
+.contact__links span { display: inline-block; min-width: 5.5rem; color: var(--text-muted); }
+
+.form {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.form__field { display: grid; gap: 0.35rem; }
+.form label { font-weight: 600; }
+
+.form input,
+.form textarea {
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.form input:focus,
+.form textarea:focus { border-color: var(--accent); }
+
+.form textarea { resize: vertical; }
+/* mobile : le bouton d'envoi occupe toute la largeur (alignement à gauche dès 601 px) */
+.form .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* Validation : bordure verte (valide) / rouge (invalide), posée par script.js */
+.form input.is-valid,
+.form textarea.is-valid { border-color: var(--success); }
+
+.form input[aria-invalid="true"],
+.form textarea[aria-invalid="true"] { border-color: var(--error); }
+
+/* Messages d'erreur sous les champs (masqués tant qu'ils sont vides) */
+.form__error {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--error);
+}
+
+.form__error:empty { display: none; }
+
+/* Ligne « erreur à gauche, compteur à droite » sous le message */
+.form__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.form__count {
+  margin: 0 0 0 auto;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.form__count.is-over { color: var(--error); font-weight: 600; }
+
+.form__hint { margin: 0; font-size: 0.9rem; color: var(--text-muted); }
+
+/* Résultat de l'envoi (confirmation ou erreur) */
+.form__status { margin: 0; font-weight: 600; }
+.form__status:empty { display: none; }
+.form__status[data-state="success"] { color: var(--success); }
+.form__status[data-state="error"] { color: var(--error); }
+
+/* Honeypot : hors écran (pas display:none, que certains robots détectent) */
+.form__trap { position: absolute; left: -9999px; }
+
+/* ---------- 11. ÉLÉMENTS « À COMPLÉTER » (ambre, bien repérables) ---------- */
+.placeholder {
+  color: var(--warn);
+  border-left: 3px dashed var(--warn);
+  padding-left: var(--space-2);
+}
+
+.placeholder-link { color: var(--warn); text-decoration-style: dashed; }
+.placeholder-link:hover { color: var(--text); }
+
+/* ---------- 12. PIED DE PAGE ---------- */
+.site-footer {
+  padding-block: var(--space-4);
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  border-top: 1px solid var(--line);
+}
+
+.site-footer p { margin-bottom: var(--space-1); }
+
+/* ---------- 12 bis. BOUTON BASCULE DE THÈME ---------- */
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: var(--accent);
+  background: transparent;
+  border: 2px solid var(--accent);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.theme-toggle:hover { background: var(--accent-soft); }
+
+.theme-toggle svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Soleil en mode sombre (cliquer = passer au clair), lune en mode clair */
+.theme-toggle .icon-moon { display: none; }
+:root[data-theme="light"] .theme-toggle .icon-sun,
+:root[data-theme="spartan"] .theme-toggle .icon-sun { display: none; }
+:root[data-theme="light"] .theme-toggle .icon-moon,
+:root[data-theme="spartan"] .theme-toggle .icon-moon { display: block; }
+
+/* ---------- 12 ter. ANIMATIONS D'ENTRÉE (classes ajoutées par script.js) ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  transition-delay: var(--reveal-delay, 0ms); /* décalage entre cartes voisines */
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- 13. RESPONSIVE (mobile-first) ----------
+   Les styles écrits plus haut valent pour le mobile (≤ 600 px).
+   On ajoute ensuite : ≥ 601 px (tablette) puis ≥ 901 px (ordinateur). */
+
+/* Barre de navigation sur mobile : logo à gauche, puis bouton de thème et burger à droite */
+.nav__brand { margin-right: auto; }
+.theme-toggle { order: 2; }
+.nav__burger { order: 3; }
+
+/* Bouton burger : trois barres qui se transforment en croix quand le menu est ouvert */
+.nav__burger {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 5px;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: transparent;
+  border: 2px solid var(--accent);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.nav__burger span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: var(--accent);
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+.nav__burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav__burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.nav__burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ----- Tablette : à partir de 601 px ----- */
+@media (min-width: 601px) {
+  :root { --gutter: var(--space-3); }
+
+  /* Barre : plus de burger, les liens s'affichent en ligne */
+  .nav__brand { margin-right: 0; }
+  .theme-toggle, .nav__burger { order: 0; }
+  .nav__burger { display: none; }
+
+  .nav__list,
+  .nav__list.is-open {
+    display: flex;
+    position: static;
+    gap: 0.75rem;
+    padding: 0;
+    background: none;
+    border-bottom: 0;
+  }
+
+  .nav__list li { border-bottom: 0; }
+  .nav__list a { padding-block: var(--space-1); font-size: 0.95rem; }
+
+  .hero {
+    padding-top: calc(var(--nav-height) + var(--space-5));
+    padding-bottom: var(--space-5);
+  }
+
+  .hero__actions .btn { flex: 0 0 auto; }
+
+  .form { padding: var(--space-3); }
+  .form .btn { justify-self: start; }
+}
+
+/* ----- Ordinateur : à partir de 901 px ----- */
+@media (min-width: 901px) {
+  .nav__list { gap: var(--space-3); }
+  .nav__list a { font-size: 1rem; }
+
+  .section { padding-block: var(--space-5); }
+
+  .contact { grid-template-columns: 1fr 1fr; }
+}
+
+/* Compteur de visites (pied de page) : masqué tant qu'il est vide */
+.site-footer__visits { color: var(--text-muted); font-size: 0.95rem; }
+.site-footer__visits:empty { display: none; }
+
+/* ---------- 15. CV GAMIFIÉ : style « terminal Halo / HUD Spartan » ---------- */
+.cv { display: grid; gap: var(--space-4); }
+.cv h3 { font-size: 1.5rem; }
+
+/* Fiche de personnage : fenêtre de terminal avec coins de HUD */
+.sheet {
+  position: relative;
+  z-index: 2;               /* la fiche reste au-dessus des autres blocs */
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.sheet::before,
+.sheet::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border: 3px solid var(--accent);
+  pointer-events: none;
+}
+
+.sheet::before { top: -4px; left: -4px; border-right: 0; border-bottom: 0; }
+.sheet::after { bottom: -4px; right: -4px; border-left: 0; border-top: 0; }
+
+.sheet__bar {
+  padding: 0.55rem var(--space-2);
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  color: var(--accent);
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.cursor {
+  display: inline-block;
+  width: 0.6em;
+  height: 1em;
+  margin-left: 4px;
+  vertical-align: text-bottom;
+  background: var(--accent);
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink { 50% { opacity: 0; } }
+
+.sheet__body { padding: var(--space-3) var(--space-2); }
+.sheet__class { font-family: var(--font-mono); color: var(--text-muted); }
+
+.sheet h4 { margin: var(--space-3) 0 var(--space-1); font-size: 1.1rem; }
+
+.stats { display: grid; gap: var(--space-1); }
+
+/* Une compétence = une ligne façon terminal */
+.stat {
+  padding: 0.35rem 0.75rem;
+  font-family: var(--font-mono);
+  background: var(--bg);
+  border-left: 3px solid var(--accent);
+}
+
+/* Parcours : timeline verticale */
+.quests { position: relative; display: grid; gap: var(--space-3); }
+
+.quests::before {
+  content: "";
+  position: absolute;
+  left: 13px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: var(--line);
+}
+
+.quest { position: relative; padding-left: 3rem; transition: opacity 0.5s, transform 0.5s; }
+.quest.is-pending { opacity: 0.3; transform: translateX(-12px); } /* étape pas encore « débloquée » */
+
+.quest__marker {
+  position: absolute;
+  left: 0;
+  top: 6px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--on-accent);
+  background: var(--accent);
+  border: 2px solid var(--bg);
+  border-radius: 4px;
+}
+
+.quest--en-cours .quest__marker { background: var(--surface); color: var(--accent); border-color: var(--accent); }
+.quest--verrouillee .quest__marker { background: var(--bg); color: var(--text-muted); border-color: var(--line); }
+.quest.is-unlocked .quest__marker { animation: unlock 0.6s ease-out; }
+
+@keyframes unlock {
+  0% { transform: scale(0.4); box-shadow: 0 0 0 0 var(--glow); }
+  60% { transform: scale(1.25); box-shadow: 0 0 18px 6px var(--glow); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 transparent; }
+}
+
+.quest__card { padding: var(--space-2); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.quest--verrouillee .quest__card { border-style: dashed; color: var(--text-muted); }
+.quest__card h4 { margin: 0 0 0.25rem; font-size: 1.2rem; }
+.quest__meta { font-family: var(--font-mono); color: var(--text-muted); font-size: 0.95rem; }
+.quest__card p { margin-bottom: var(--space-1); }
+
+.quest__foot { display: flex; flex-wrap: wrap; gap: var(--space-1); font-family: var(--font-mono); font-size: 0.9rem; }
+.quest__tag { padding: 0.1rem 0.6rem; border: 1px solid var(--line); border-radius: 999px; }
+
+/* Message de l'easter egg */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: var(--space-3);
+  z-index: 20;
+  max-width: calc(100% - 2 * var(--space-2));
+  padding: 0.75rem 1.25rem;
+  font-family: var(--font-mono);
+  color: var(--on-accent);
+  background: var(--accent);
+  border-radius: var(--radius);
+  transform: translateX(-50%);
+}
+
+.toast:empty { display: none; }
+
+/* Ordinateur : fiche à gauche, parcours à droite */
+@media (min-width: 901px) {
+  .cv { grid-template-columns: minmax(320px, 400px) 1fr; align-items: start; gap: var(--space-4) var(--space-5); }
+  /* La colonne .cv__side s'étire sur la hauteur du parcours : la fiche reste collée à l'intérieur
+     et ne dépasse jamais la fin du parcours (sticky est borné par son parent direct). */
+  .cv__side { align-self: stretch; }
+  .sheet { position: sticky; top: calc(var(--nav-height) + var(--space-2)); }
+}
+
+/* ---------- 14. ACCESSIBILITÉ : réduire les animations si demandé ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .shield span { animation: none; }
+  .cursor { animation: none; }
+  .reveal { opacity: 1; transform: none; transition: none; } /* sécurité : contenu toujours visible */
+  * { transition: none !important; }
+}

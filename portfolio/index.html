@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <!-- Viewport : la page prend la largeur de l’écran (indispensable au responsive sur mobile).
+       Pas de maximum-scale ni de user-scalable=no : on laisse le zoom possible (accessibilité). -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Théo Fouchard – Portfolio</title>
+  <meta name="description" content="Portfolio de Théo Fouchard, étudiant en Bachelor 1 Informatique à Ynov Campus : Arduino, web et Go.">
+
+  <!-- Polices : Chakra Petch (titres) + Source Sans 3 (texte). Des polices de secours sont définies dans le CSS. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Share+Tech+Mono&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Script chargé dans le <head> (sans defer) : applique le thème avant l'affichage, donc pas de flash -->
+  <script src="script.js"></script>
+</head>
+<body>
+
+  <!-- ===== EN-TÊTE : barre de navigation fixe ===== -->
+  <header class="site-header">
+    <nav class="nav" aria-label="Navigation principale">
+      <a class="nav__brand" href="#accueil">Théo Fouchard</a>
+
+      <!-- Menu burger (visible seulement sur mobile) : aria-expanded et aria-label gérés par script.js -->
+      <button class="nav__burger" id="nav-burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-list">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav__list" id="nav-list">
+        <li><a href="#apropos">À propos</a></li>
+        <li><a href="#competences">Compétences</a></li>
+        <li><a href="#projets">Projets</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <!-- Bouton de thème : le aria-label est mis à jour par script.js selon le thème actif -->
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Activer le mode clair">
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ===== ACCUEIL (introduction) ===== -->
+    <section class="hero" id="accueil" aria-labelledby="titre-hero">
+      <div class="container hero__inner">
+        <h1 id="titre-hero" class="hero__title">Théo Fouchard</h1>
+        <p class="hero__lead">
+          Étudiant en Bachelor 1 Informatique à Ynov Campus. Je construis des
+          robots avec Arduino, des pages web et des programmes en Go.
+        </p>
+
+        <!-- Barre de bouclier : décorative, s'anime une seule fois au chargement -->
+        <div class="shield" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#projets">Voir mes projets</a>
+          <a class="btn" href="#contact">Me contacter</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== À PROPOS ===== -->
+    <section class="section" id="apropos" aria-labelledby="titre-apropos">
+      <div class="container about">
+        <div class="about__text">
+          <h2 id="titre-apropos" class="section__title">À propos</h2>
+          <p>
+            Je suis étudiant en première année de Bachelor Informatique à Ynov
+            Campus. J'aime comprendre comment les choses fonctionnent, du code
+            qui tourne sur une carte Arduino jusqu'à la page qui s'affiche dans
+            le navigateur.
+          </p>
+          <p>
+            Fan de la saga Halo, j'y retrouve ce qui me plaît aussi en
+            informatique : des univers cohérents, construits avec soin dans
+            les moindres détails.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== COMPÉTENCES ===== -->
+    <section class="section section--alt" id="competences" aria-labelledby="titre-competences">
+      <div class="container">
+        <h2 id="titre-competences" class="section__title">Compétences et parcours</h2>
+        <p class="section__intro">Mon CV version jeu vidéo : une fiche de personnage et mon parcours étape par étape.</p>
+
+        <!-- Tout le contenu est généré par script.js à partir de l’objet CV_DATA -->
+        <div class="cv" id="cv"></div>
+
+        <noscript>
+          <p>Active JavaScript pour afficher ma fiche de personnage. En résumé : compétences en Arduino, HTML/CSS/JS et Go ; parcours : Bac STI2D, stage découverte à Ynov, stage de maintenance informatique chez A2F Informatique, Bachelor Informatique à Ynov Bordeaux.</p>
+        </noscript>
+      </div>
+    </section>
+
+    <!-- ===== PROJETS ===== -->
+    <section class="section" id="projets" aria-labelledby="titre-projets">
+      <div class="container">
+        <h2 id="titre-projets" class="section__title">Projets</h2>
+        <p class="section__intro">Trois réalisations de ma première année.</p>
+
+        <!-- Filtres : boutons générés par script.js (« Tous » + une catégorie par bouton) -->
+        <div class="filters" id="carousel-filters" role="group" aria-label="Filtrer les projets par catégorie"></div>
+
+        <!-- Carrousel : les cartes sont générées par script.js à partir du tableau PROJECTS -->
+        <div class="carousel" id="carousel" role="region" aria-roledescription="carrousel" aria-label="Mes projets" tabindex="-1">
+          <div class="carousel__viewport">
+            <div class="carousel__track" id="carousel-track"></div>
+          </div>
+
+          <!-- Message si la catégorie choisie ne contient aucun projet (vide = masqué en CSS) -->
+          <p class="carousel__empty" id="carousel-empty" role="status"></p>
+
+          <div class="carousel__controls" id="carousel-controls">
+            <button class="carousel__btn" id="carousel-prev" type="button" aria-label="Projet précédent">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 6l-6 6 6 6"/></svg>
+            </button>
+            <div class="carousel__dots" id="carousel-dots"></div>
+            <button class="carousel__btn" id="carousel-next" type="button" aria-label="Projet suivant">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+
+          <noscript><p>Active JavaScript pour afficher mes projets.</p></noscript>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section class="section section--alt" id="contact" aria-labelledby="titre-contact">
+      <div class="container contact">
+        <div>
+          <h2 id="titre-contact" class="section__title">Contact</h2>
+          <p>Une question, une idée de projet ? Écris-moi.</p>
+          <ul class="contact__links">
+            <li><span><a href="mailto:prenom.nom@exemple.fr">E-mail</a></span> prenom.nom@exemple.fr</li>
+            <li><span><a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub</a></span> github.com/pseudo</li>
+            <li><span><a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a></span> linkedin.com/in/prenom-nom</li>
+          </ul>
+        </div>
+
+        <!-- Formulaire : validé en JavaScript (script.js), envoyé via Formspree.
+             Remplace VOTRE_ID dans action par l’identifiant de ton formulaire Formspree. -->
+        <form class="form" id="contact-form" action="https://formspree.io/f/VOTRE_ID" method="post">
+          <p class="form__hint">Tous les champs sont obligatoires.</p>
+
+          <div class="form__field">
+            <label for="nom">Nom</label>
+            <input type="text" id="nom" name="nom" autocomplete="name" required aria-describedby="nom-error">
+            <p class="form__error" id="nom-error" aria-live="polite"></p>
+          </div>
+
+          <div class="form__field">
+            <label for="email">Adresse e-mail</label>
+            <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-error">
+            <p class="form__error" id="email-error" aria-live="polite"></p>
+          </div>
+
+          <div class="form__field">
+            <label for="sujet">Sujet</label>
+            <!-- name="_subject" : Formspree l’utilise comme objet de l’e-mail reçu -->
+            <input type="text" id="sujet" name="_subject" required aria-describedby="sujet-error">
+            <p class="form__error" id="sujet-error" aria-live="polite"></p>
+          </div>
+
+          <div class="form__field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" required aria-describedby="message-error message-count"></textarea>
+            <div class="form__meta">
+              <p class="form__error" id="message-error" aria-live="polite"></p>
+              <p class="form__count" id="message-count">0 / 500</p>
+            </div>
+          </div>
+
+          <!-- Piège à robots (honeypot) : caché aux humains, un robot le remplit et le message est ignoré -->
+          <div class="form__trap">
+            <label for="website">Ne pas remplir ce champ</label>
+            <input type="text" id="website" name="_gotcha" tabindex="-1" autocomplete="off">
+          </div>
+
+          <button class="btn btn--primary" id="submit-btn" type="submit" aria-describedby="submit-hint">Envoyer le message</button>
+          <p class="form__hint" id="submit-hint">Le bouton s’active quand tous les champs sont valides.</p>
+          <p class="form__status" id="form-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== PIED DE PAGE ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 Théo Fouchard – Portfolio réalisé en HTML, CSS et JavaScript.</p>
+      <!-- Rempli par script.js (compteur local au navigateur) ; masqué tant qu’il est vide -->
+      <p class="site-footer__visits" id="visit-counter"></p>
+      <p><a href="#accueil">Retour en haut de page</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>
