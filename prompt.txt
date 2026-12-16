@@ -2,15 +2,13 @@ projet realiser entierement avec des prompts:
 
 
 1er prompte le but mettre claude dans le contexte
-CONTEXTE : Je suis étudiant en Bachelor Informatique à Ynov Campus Bordeaux
-(cybersécurité, développement). Je réalise un portfolio web personnel, noté
+CONTEXTE : Je suis étudiant en Bachelor 1 Informatique. Je réalise un portfolio web personnel, noté
 dans un cours de prompt engineering. Contraintes techniques : HTML5, CSS3 et
 JavaScript vanilla uniquement (pas de framework, pas de backend), 3 fichiers
 séparés (index.html, style.css, script.js), compatible navigateurs récents.
-Mes infos : [Prénom Nom], [ma présentation en 2 lignes], compétences
-[Arduino, HTML/CSS/JS, Go, cybersécurité], projets : robot BB8 (Arduino),
-doigt articulé (Arduino), Projet Red (Go), simulateur de combat Pokémon (JS),
-CTF cybersécurité.
+Mes infos : Théo Fouchard, Etudiant en bachelor 1 informatique a Ynov campus fan de la saga Halo, compétences
+Arduino, HTML/CSS/JS, Go,anglais projets : robot BB8 (Arduino),
+doigt articulé (Arduino), Projet Red (Go).
 RÔLE : Tu es un développeur front-end senior et un mentor pédagogue.
 TÂCHE : Je vais te demander le portfolio fonctionnalité par fonctionnalité.
 À chaque étape, modifie uniquement ce qui est nécessaire et ne casse pas
@@ -29,8 +27,7 @@ TÂCHE : Crée la base du portfolio avec :
 - Les sections « À propos », « Compétences », « Projets » et « Contact »,
   avec mes vraies infos et des placeholders clairement signalés.
 - Un CSS cohérent utilisant des variables CSS (:root) pour les couleurs,
-  les espacements et les polices, Flexbox/Grid, un thème [sombre cyber /
-  couleur à choisir] et un design soigné (pas un template générique).
+  les espacements et les polices, Flexbox/Grid, un thème halo et un design soigné (pas un template générique).
 - HTML sémantique (header, nav, main, section, footer), attributs alt,
   hiérarchie de titres correcte.
 FORMAT : index.html et style.css complets, commentés en français, sans
@@ -38,7 +35,7 @@ JavaScript pour l'instant.
 
 Prompt 3 : mode sombre/clair + animations d'entrée 
 CONTEXTE : Mon portfolio (index.html, style.css, script.js) est en place.
-Le CSS utilise déjà des variables dans :root. [Colle ton code actuel]
+Le CSS utilise déjà des variables dans :root.
 RÔLE : Tu es un développeur front-end expert en UX et en accessibilité.
 TÂCHE :
 1. Ajoute un bouton bascule mode sombre/clair dans la navbar. Le thème passe
@@ -53,8 +50,7 @@ commentaires. Le bouton doit avoir un aria-label.
 
 Prompt 4 : carrousel de projets en JavaScript 
 CONTEXTE : Dans la section « Projets » de mon portfolio, je veux présenter
-mes projets : robot BB8 (Arduino), doigt articulé (Arduino), Projet Red (Go),
-simulateur de combat Pokémon (JS), CTF. [Colle le code actuel]
+mes projets : robot BB8 (Arduino), doigt articulé (Arduino), Projet Red (Go)
 RÔLE : Tu es un développeur JavaScript senior.
 TÂCHE : Crée un carrousel de projets sans bibliothèque :
 - Les projets sont définis dans un tableau JS d'objets
@@ -69,7 +65,6 @@ liste de 4 tests manuels à faire.
 Prompt 5 : filtrage des projets par catégorie 
 CONTEXTE : Mon carrousel de projets est fonctionnel, les projets sont dans
 un tableau JS avec un champ « catégorie » (Arduino, Go, Web, Cybersécurité).
-[Colle le code]
 RÔLE : Tu es un développeur JavaScript senior.
 TÂCHE : Ajoute des boutons de filtre par catégorie (+ « Tous ») au-dessus du
 carrousel. Le filtre doit recalculer la liste affichée, remettre le carrousel
@@ -82,7 +77,7 @@ explication de l'interaction filtre/carrousel.
 
 Prompt 6 : formulaire de contact + validation en temps réel 
 CONTEXTE : Section « Contact » de mon portfolio, site statique sans backend.
-Champs : nom, email, sujet, message. [Colle le code]
+Champs : nom, email, sujet, message.
 RÔLE : Tu es un développeur front-end soucieux de sécurité et d'accessibilité.
 TÂCHE :
 1. Crée le formulaire avec labels associés.
